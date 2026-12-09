@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>App Store &amp; Copyright Registry | Shivtrix Enterprises</title>
+  <meta name="description" content="Official Shivtrix Enterprises App Store, Proprietary Web Applications Directory, and Intellectual Property & Copyright Notice." />
+  <link rel="icon" href="favicon.ico" type="image/x-icon" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+
+  <style>
+    /* ==========================================================================
+       SHIVTRIX APP STORE & COPYRIGHT REGISTRY - PAGE-SPECIFIC UI SYSTEM
+       Matches Shivtrix.co.in Dark Technical / Enterprise Infrastructure Design
+       ========================================================================== */
+    :root {
+      --stx-bg: #070b14;
+      --stx-surface: #0d1424;
+      --stx-surface-elevated: #121c33;
+      --stx-border: rgba(56, 189, 248, 0.16);
+      --stx-border-hover: rgba(56, 189, 248, 0.45);
+      --stx-primary: #38bdf8;
+      --stx-primary-glow: rgba(56, 189, 248, 0.22);
+      --stx-accent: #10b981;
+      --stx-text: #f1f5f9;
+      --stx-text-muted: #94a3b8;
+      --stx-mono: 'JetBrains Mono', monospace;
+      --stx-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      background-color: var(--stx-bg);
+      color: var(--stx-text);
+      font-family: var(--stx-sans);
+      margin: 0;
+      padding: 0;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    .stx-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* Header / Navbar matching index.html */
+    .stx-navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(7, 11, 20, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--stx-border);
+    }
+
+    .stx-nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 74px;
+    }
+
+    .stx-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      text-decoration: none;
+      color: var(--stx-text);
+    }
+
+    .stx-brand img {
+      height: 40px;
+      width: auto;
+      border-radius: 8px;
+    }
+
+    .stx-brand-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .stx-brand-title {
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: 0.02em;
+      line-height: 1.1;
+    }
+
+    .stx-brand-sub {
+      font-family: var(--stx-mono);
+      font-size: 0.68rem;
+      color: var(--stx-primary);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .stx-nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.75rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .stx-nav-links a {
+      color: var(--stx-text-muted);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    .stx-nav-links a:hover,
+    .stx-nav-links a.active {
+      color: var(--stx-primary);
+    }
+
+    /* Hero Section */
+    .stx-hero {
+      padding: 4.5rem 0 3.5rem;
+      background:
+        radial-gradient(circle at 18% 15%, rgba(56, 189, 248, 0.12), transparent 42%),
+        radial-gradient(circle at 85% 25%, rgba(16, 185, 129, 0.08), transparent 40%);
+      border-bottom: 1px solid var(--stx-border);
+    }
+
+    .stx-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-family: var(--stx-mono);
+      font-size: 0.75rem;
+      color: var(--stx-accent);
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.28);
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      margin-bottom: 1.25rem;
+      letter-spacing: 0.04em;
+    }
+
+    .stx-status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--stx-accent);
+      box-shadow: 0 0 10px var(--stx-accent);
+    }
+
+    .stx-hero h1 {
+      font-size: clamp(2rem, 4vw, 3.1rem);
+      font-weight: 800;
+      line-height: 1.15;
+      margin: 0 0 1rem;
+      letter-spacing: -0.02em;
+    }
+
+    .stx-hero h1 span {
+      background: linear-gradient(90deg, #38bdf8, #818cf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .stx-hero p {
+      max-width: 740px;
+      color: var(--stx-text-muted);
+      font-size: 1.05rem;
+      margin: 0 0 2rem;
+    }
+
+    /* Filter & Search Bar */
+    .stx-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 2.25rem;
+    }
+
+    .stx-filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .stx-filter-btn {
+      background: var(--stx-surface);
+      color: var(--stx-text-muted);
+      border: 1px solid var(--stx-border);
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .stx-filter-btn:hover,
+    .stx-filter-btn.active {
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--stx-primary);
+      border-color: var(--stx-primary);
+    }
+
+    .stx-search-box {
+      position: relative;
+      min-width: 260px;
+      flex: 0 1 320px;
+    }
+
+    .stx-search-box input {
+      width: 100%;
+      box-sizing: border-box;
+      background: var(--stx-surface);
+      border: 1px solid var(--stx-border);
+      color: var(--stx-text);
+      padding: 0.55rem 0.95rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      outline: none;
+    }
+
+    .stx-search-box input:focus {
+      border-color: var(--stx-primary);
+      box-shadow: 0 0 0 3px var(--stx-primary-glow);
+    }
+
+    /* App Store Grid */
+    .stx-section {
+      padding: 3.5rem 0;
+    }
+
+    .stx-app-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .stx-app-card {
+      background: var(--stx-surface);
+      border: 1px solid var(--stx-border);
+      border-radius: 14px;
+      padding: 1.65rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stx-app-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--stx-border-hover);
+      box-shadow: 0 14px 32px rgba(2, 6, 23, 0.65);
+    }
+
+    .stx-app-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .stx-app-logo-wrap {
+      width: 56px;
+      height: 56px;
+      border-radius: 12px;
+      background: var(--stx-surface-elevated);
+      border: 1px solid var(--stx-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .stx-app-logo-wrap img {
+      width: 36px;
+      height: 36px;
+      object-fit: contain;
+      border-radius: 6px;
+    }
+
+    .stx-app-fallback-icon {
+      display: none;
+      font-family: var(--stx-mono);
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--stx-primary);
+    }
+
+    .stx-app-meta {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .stx-app-badge-row {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .stx-app-type {
+      font-family: var(--stx-mono);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--stx-primary);
+      background: rgba(56, 189, 248, 0.1);
+      padding: 0.15rem 0.5rem;
+      border-radius: 4px;
+    }
+
+    .stx-app-copyright-tag {
+      font-family: var(--stx-mono);
+      font-size: 0.68rem;
+      color: var(--stx-text-muted);
+    }
+
+    .stx-app-title {
+      font-size: 1.18rem;
+      font-weight: 700;
+      margin: 0;
+      color: var(--stx-text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .stx-app-desc {
+      color: var(--stx-text-muted);
+      font-size: 0.9rem;
+      margin: 0 0 1.25rem;
+      line-height: 1.55;
+    }
+
+    .stx-app-url-preview {
+      font-family: var(--stx-mono);
+      font-size: 0.72rem;
+      color: #64748b;
+      background: rgba(7, 11, 20, 0.65);
+      border: 1px solid rgba(148, 163, 184, 0.12);
+      padding: 0.45rem 0.7rem;
+      border-radius: 6px;
+      margin-bottom: 1.15rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .stx-app-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding-top: 1rem;
+      border-top: 1px solid rgba(148, 163, 184, 0.1);
+    }
+
+    .stx-launch-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      background: linear-gradient(135deg, #0284c7, #2563eb);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 0.55rem 1.05rem;
+      border-radius: 8px;
+      transition: opacity 0.2s ease, transform 0.15s ease;
+    }
+
+    .stx-launch-btn:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+
+    .stx-launch-btn.restricted {
+      background: var(--stx-surface-elevated);
+      border: 1px solid var(--stx-border);
+      color: var(--stx-text);
+    }
+
+    .stx-rights-note {
+      font-size: 0.75rem;
+      color: var(--stx-text-muted);
+    }
+
+    /* Copyright & Intellectual Property Notice Block */
+    .stx-legal-panel {
+      background: var(--stx-surface);
+      border: 1px solid var(--stx-border);
+      border-radius: 16px;
+      padding: 2.25rem;
+      margin-top: 1.5rem;
+    }
+
+    .stx-legal-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-bottom: 1.25rem;
+      margin-bottom: 1.5rem;
+      border-bottom: 1px solid var(--stx-border);
+    }
+
+    .stx-legal-header h2 {
+      margin: 0;
+      font-size: 1.45rem;
+      font-weight: 700;
+    }
+
+    .stx-reg-code {
+      font-family: var(--stx-mono);
+      font-size: 0.78rem;
+      color: var(--stx-primary);
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid var(--stx-border);
+      padding: 0.35rem 0.75rem;
+      border-radius: 6px;
+    }
+
+    .stx-legal-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .stx-legal-item h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin: 0 0 0.5rem;
+      color: var(--stx-text);
+    }
+
+    .stx-legal-item p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--stx-text-muted);
+    }
+
+    /* Footer matching Shivtrix.co.in */
+    .stx-footer {
+      background: #050810;
+      border-top: 1px solid var(--stx-border);
+      padding: 3.5rem 0 2rem;
+      margin-top: 4rem;
+    }
+
+    .stx-footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 2rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .stx-footer h4 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin: 0 0 1rem;
+      color: var(--stx-text);
+    }
+
+    .stx-footer p,
+    .stx-footer li {
+      font-size: 0.86rem;
+      color: var(--stx-text-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    .stx-footer ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .stx-footer a {
+      color: var(--stx-text-muted);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .stx-footer a:hover {
+      color: var(--stx-primary);
+    }
+
+    .stx-footer-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(148, 163, 184, 0.12);
+      font-size: 0.82rem;
+      color: #64748b;
+    }
+
+    @media (max-width: 768px) {
+      .stx-nav-links {
+        display: none;
+      }
+      .stx-app-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation Header -->
+  <header class="stx-navbar">
+    <div class="stx-container stx-nav-inner">
+      <a href="index.html" class="stx-brand">
+        <img src="logo.png" alt="Shivtrix Enterprises Logo" onerror="this.src='icon-192.png'" />
+        <div class="stx-brand-text">
+          <span class="stx-brand-title">SHIVTRIX ENTERPRISES</span>
+          <span class="stx-brand-sub">App Store &amp; IP Registry</span>
+        </div>
+      </a>
+      <nav aria-label="Primary Navigation">
+        <ul class="stx-nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="industries.html">Industries</a></li>
+          <li><a href="helpdesk.html">Helpdesk</a></li>
+          <li><a href="appstore-copyright.html" class="active">App Store &amp; Copyright</a></li>
+          <li><a href="legal.html">Legal</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="stx-hero">
+    <div class="stx-container">
+      <div class="stx-status-pill">
+        <span class="stx-status-dot"></span>
+        <span>OFFICIAL CLOUD WEB APPS // ALL RIGHTS RESERVED &copy; 2026</span>
+      </div>
+      <h1>Shivtrix Enterprises <span>App Store &amp; Copyright Registry</span></h1>
+      <p>
+        Verified directory of proprietary cloud web applications, edge-deployed SaaS utilities, and internal infrastructure services engineered, hosted, and copyrighted by Shivtrix Enterprises (New Kenda, Asansol, West Bengal).
+      </p>
+    </div>
+  </section>
+
+  <!-- App Store Directory -->
+  <main class="stx-section">
+    <div class="stx-container">
+
+      <div class="stx-toolbar">
+        <div class="stx-filter-group" role="tablist" aria-label="Filter Applications">
+          <button class="stx-filter-btn active" data-filter="all">All Web Apps (5)</button>
+          <button class="stx-filter-btn" data-filter="business">Business &amp; Billing</button>
+          <button class="stx-filter-btn" data-filter="automation">Messaging &amp; Workforce</button>
+          <button class="stx-filter-btn" data-filter="utility">Document &amp; Edge Services</button>
+        </div>
+        <div class="stx-search-box">
+          <input type="search" id="appSearchInput" placeholder="Search app name or domain..." aria-label="Search Shivtrix applications" />
+        </div>
+      </div>
+
+      <div class="stx-app-grid" id="stxAppGrid">
+        <!-- Application cards populated dynamically from live metadata + local fallback -->
+      </div>
+
+      <!-- Intellectual Property & Copyright Declaration -->
+      <section class="stx-legal-panel" aria-labelledby="copyrightHeading">
+        <div class="stx-legal-header">
+          <h2 id="copyrightHeading">Proprietary Software &amp; Copyright Notice</h2>
+          <span class="stx-reg-code">IP-REG: STX-WEB-2026 // INDIA COPYRIGHT ACT, 1957</span>
+        </div>
+        <div class="stx-legal-grid">
+          <div class="stx-legal-item">
+            <h3>1. Exclusive Ownership</h3>
+            <p>
+              All web applications, Cloudflare Worker endpoints, source code, UI/UX layouts, APIs, database schemas, and brand marks listed in the Shivtrix App Store are the exclusive intellectual property of <strong>Shivtrix Enterprises</strong>.
+            </p>
+          </div>
+          <div class="stx-legal-item">
+            <h3>2. Trademark &amp; App Names</h3>
+            <p>
+              <strong>Attendance Pro</strong>, <strong>WhatsTrix Pro</strong>, <strong>JoinKit</strong>, <strong>PDFTrix</strong>, and <strong>InvoicePro</strong> are proprietary software titles operated under <code>shivtrix.co.in</code> and <code>helpdesk-shivtrix-co-in.workers.dev</code>.
+            </p>
+          </div>
+          <div class="stx-legal-item">
+            <h3>3. Usage &amp; Anti-Piracy</h3>
+            <p>
+              Unauthorized cloning, reverse engineering, scraping, redistribution, or commercial white-labeling of any Shivtrix web application without a signed Enterprise License Agreement is strictly prohibited.
+            </p>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Footer matching Shivtrix.co.in -->
+  <footer class="stx-footer">
+    <div class="stx-container">
+      <div class="stx-footer-grid">
+        <div>
+          <h4>Shivtrix Enterprises</h4>
+          <p>
+            Shivtrix Computer Service Center, Old Hotel NeelKamal, Raniganj - Suri Rd, near Shubham Travels, Asansol, New Kenda, West Bengal 713342.
+          </p>
+          <p>Phone &amp; WhatsApp: <a href="tel:+918424008055">+91 84240 08055</a></p>
+        </div>
+        <div>
+          <h4>Proprietary Web Apps</h4>
+          <ul>
+            <li><a href="https://attandance-pro-api.helpdesk-shivtrix-co-in.workers.dev/" target="_blank" rel="noopener noreferrer">Attendance Pro Web App</a></li>
+            <li><a href="https://whatstrixpro.helpdesk-shivtrix-co-in.workers.dev/" target="_blank" rel="noopener noreferrer">WhatsTrix Pro</a></li>
+            <li><a href="https://joinkit.helpdesk-shivtrix-co-in.workers.dev/" target="_blank" rel="noopener noreferrer">JoinKit Onboarding</a></li>
+            <li><a href="https://dash.cloudflare.com/897a52eb8a94cf0f998cf3647ebb1150/workers/services/view/pdftrix/production" target="_blank" rel="noopener noreferrer">PDFTrix Engine</a></li>
+            <li><a href="https://invoicepro.helpdesk-shivtrix-co-in.workers.dev/" target="_blank" rel="noopener noreferrer">InvoicePro Billing</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contact &amp; Legal</h4>
+          <ul>
+            <li><a href="mailto:shivtrix.co.in@gmail.com">shivtrix.co.in@gmail.com</a></li>
+            <li><a href="mailto:helpdesk.shivtrix.co.in@gmail.com">helpdesk.shivtrix.co.in@gmail.com</a></li>
+            <li><a href="appstore-copyright.html">App Store &amp; Copyright</a></li>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="terms.html">Terms of Service</a></li>
+            <li><a href="legal.html">Legal Notice</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="stx-footer-bottom">
+        <span>&copy; 2026 Shivtrix Enterprises. All rights reserved.</span>
+        <span>ALL SYSTEMS OPERATIONAL // NEW KENDA 713342</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /**
+     * Shivtrix Enterprises App Store Registry
+     * Dynamically attempts to fetch live <title> and favicon/logo from each web app URL
+     * with clean fallbacks for CORS-restricted or authenticated endpoints.
+     */
+    const SHIVTRIX_APPS = [
+      {
+        id: 'attendance-pro',
+        defaultName: 'Attendance Pro',
+        category: 'automation',
+        categoryLabel: 'Workforce & Attendance',
+        url: 'https://attandance-pro-api.helpdesk-shivtrix-co-in.workers.dev/',
+        description: 'Cloud biometric and staff attendance management web application with real-time shift logs, API sync, and automated reporting.',
+        initials: 'AP',
+        requiresAdminAuth: false
+      },
+      {
+        id: 'whatstrix-pro',
+        defaultName: 'WhatsTrix Pro',
+        category: 'automation',
+        categoryLabel: 'Messaging & CRM',
+        url: 'https://whatstrixpro.helpdesk-shivtrix-co-in.workers.dev/',
+        description: 'Automated WhatsApp business communication, customer notification workflows, and campaign engagement web platform.',
+        initials: 'WT',
+        requiresAdminAuth: false
+      },
+      {
+        id: 'joinkit',
+        defaultName: 'JoinKit',
+        category: 'automation',
+        categoryLabel: 'Onboarding & HR',
+        url: 'https://joinkit.helpdesk-shivtrix-co-in.workers.dev/',
+        description: 'Streamlined digital onboarding, employee documentation, and workspace provisioning web portal for organizations.',
+        initials: 'JK',
+        requiresAdminAuth: false
+      },
+      {
+        id: 'pdftrix',
+        defaultName: 'PDFTrix Production Service',
+        category: 'utility',
+        categoryLabel: 'Document Edge Worker',
+        url: 'https://dash.cloudflare.com/897a52eb8a94cf0f998cf3647ebb1150/workers/services/view/pdftrix/production',
+        description: 'Serverless PDF generation, document rendering, and automated file conversion microservice deployed on Cloudflare Workers.',
+        initials: 'PDF',
+        requiresAdminAuth: true
+      },
+      {
+        id: 'invoicepro',
+        defaultName: 'InvoicePro',
+        category: 'business',
+        categoryLabel: 'Billing & GST Invoicing',
+        url: 'https://invoicepro.helpdesk-shivtrix-co-in.workers.dev/',
+        description: 'Enterprise billing, GST-compliant invoice generation, client ledger tracking, and digital receipt management web app.',
+        initials: 'IP',
+        requiresAdminAuth: false
+      }
+    ];
+
+    const appGrid = document.getElementById('stxAppGrid');
+    const searchInput = document.getElementById('appSearchInput');
+    const filterButtons = document.querySelectorAll('.stx-filter-btn');
+
+    let currentFilter = 'all';
+    let searchQuery = '';
+
+    function getFaviconCandidates(appUrl) {
+      try {
+        const parsed = new URL(appUrl);
+        if (parsed.hostname === 'dash.cloudflare.com') {
+          return ['icon-192.png', 'logo.png'];
+        }
+        return [
+          `${parsed.origin}/favicon.ico`,
+          `${parsed.origin}/favicon.png`,
+          `${parsed.origin}/logo.png`,
+          'icon-192.png'
+        ];
+      } catch (e) {
+        return ['icon-192.png'];
+      }
+    }
+
+    async function fetchLiveAppMetadata(app) {
+      // Attempt direct fetch if CORS allows, otherwise gracefully retain curated metadata
+      if (app.requiresAdminAuth) return;
+      try {
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 3500);
+        const response = await fetch(app.url, { mode: 'cors', signal: controller.signal });
+        clearTimeout(timeoutId);
+
+        if (response.ok) {
+          const htmlText = await response.text();
+          const doc = new DOMParser().parseFromString(htmlText, 'text/html');
+          const fetchedTitle = doc.querySelector('title')?.textContent?.trim();
+          const fetchedIcon =
+            doc.querySelector('link[rel~="icon"]')?.getAttribute('href') ||
+            doc.querySelector('meta[property="og:image"]')?.getAttribute('content');
+
+          if (fetchedTitle && fetchedTitle.length > 1 && fetchedTitle.length < 65) {
+            const titleEl = document.getElementById(`title-${app.id}`);
+            if (titleEl) titleEl.textContent = fetchedTitle;
+          }
+
+          if (fetchedIcon) {
+            const resolvedIcon = new URL(fetchedIcon, app.url).href;
+            const imgEl = document.getElementById(`logo-${app.id}`);
+            if (imgEl) imgEl.src = resolvedIcon;
+          }
+        }
+      } catch (_) {
+        // Fallback favicon & title remain active seamlessly
+      }
+    }
+
+    function renderApps() {
+      const filtered = SHIVTRIX_APPS.filter(app => {
+        const matchesCategory = currentFilter === 'all' || app.category === currentFilter;
+        const q = searchQuery.toLowerCase();
+        const matchesQuery =
+          !q ||
+          app.defaultName.toLowerCase().includes(q) ||
+          app.description.toLowerCase().includes(q) ||
+          app.url.toLowerCase().includes(q);
+        return matchesCategory && matchesQuery;
+      });
+
+      appGrid.innerHTML = filtered
+        .map(app => {
+          const candidates = getFaviconCandidates(app.url);
+          const primaryLogo = candidates[0];
+          const btnText = app.requiresAdminAuth ? 'View Worker Console ↗' : 'Launch Web App ↗';
+          const btnClass = app.requiresAdminAuth ? 'stx-launch-btn restricted' : 'stx-launch-btn';
+
+          return `
+            <article class="stx-app-card" data-category="${app.category}">
+              <div>
+                <div class="stx-app-header">
+                  <div class="stx-app-logo-wrap">
+                    <img
+                      id="logo-${app.id}"
+                      src="${primaryLogo}"
+                      alt="${app.defaultName} Logo"
+                      onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+                    />
+                    <span class="stx-app-fallback-icon">${app.initials}</span>
+                  </div>
+                  <div class="stx-app-meta">
+                    <div class="stx-app-badge-row">
+                      <span class="stx-app-type">${app.categoryLabel}</span>
+                      <span class="stx-app-copyright-tag">&copy; Shivtrix</span>
+                    </div>
+                    <h3 class="stx-app-title" id="title-${app.id}">${app.defaultName}</h3>
+                  </div>
+                </div>
+                <p class="stx-app-desc">${app.description}</p>
+                <div class="stx-app-url-preview" title="${app.url}">${app.url}</div>
+              </div>
+              <div class="stx-app-actions">
+                <a href="${app.url}" target="_blank" rel="noopener noreferrer" class="${btnClass}">
+                  ${btnText}
+                </a>
+                <span class="stx-rights-note">All Rights Reserved</span>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+
+      filtered.forEach(app => fetchLiveAppMetadata(app));
+    }
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentFilter = btn.dataset.filter;
+        renderApps();
+      });
+    });
+
+    searchInput.addEventListener('input', e => {
+      searchQuery = e.target.value;
+      renderApps();
+    });
+
+    // Initial render
+    renderApps();
+  </script>
+</body>
+</html>
