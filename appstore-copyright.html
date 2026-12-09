@@ -388,12 +388,6 @@
       transform: translateY(-1px);
     }
 
-    .stx-launch-btn.restricted {
-      background: var(--stx-surface-elevated);
-      border: 1px solid var(--stx-border);
-      color: var(--stx-text);
-    }
-
     .stx-rights-note {
       font-size: 0.75rem;
       color: var(--stx-text-muted);
@@ -569,7 +563,7 @@
           <button class="stx-filter-btn active" data-filter="all">All Web Apps (5)</button>
           <button class="stx-filter-btn" data-filter="business">Business &amp; Billing</button>
           <button class="stx-filter-btn" data-filter="automation">Messaging &amp; Workforce</button>
-          <button class="stx-filter-btn" data-filter="utility">Document &amp; Edge Services</button>
+          <button class="stx-filter-btn" data-filter="utility">Document &amp; PDF Tools</button>
         </div>
         <div class="stx-search-box">
           <input type="search" id="appSearchInput" placeholder="Search app name or domain..." aria-label="Search Shivtrix applications" />
@@ -596,7 +590,7 @@
           <div class="stx-legal-item">
             <h3>2. Trademark &amp; App Names</h3>
             <p>
-              <strong>Attendance Pro</strong>, <strong>WhatsTrix Pro</strong>, <strong>JoinKit</strong>, <strong>PDFTrix</strong>, and <strong>InvoicePro</strong> are proprietary software titles operated under <code>shivtrix.co.in</code> and <code>helpdesk-shivtrix-co-in.workers.dev</code>.
+              <strong>Attendance Pro Web App</strong>, <strong>WhatsTrix Pro</strong>, <strong>JoinKit Onboarding</strong>, <strong>Pdf Trix</strong>, and <strong>InvoicePro Billing</strong> are proprietary software titles operated under <code>shivtrix.co.in</code> and <code>helpdesk-shivtrix-co-in.workers.dev</code>.
             </p>
           </div>
           <div class="stx-legal-item">
@@ -655,18 +649,17 @@
     /**
      * Shivtrix Enterprises App Store Registry
      * Dynamically attempts to fetch live <title> and favicon/logo from each web app URL
-     * with clean fallbacks for CORS-restricted or authenticated endpoints.
+     * with clean fallbacks for CORS-restricted endpoints.
      */
     const SHIVTRIX_APPS = [
       {
         id: 'attendance-pro',
-        defaultName: 'Attendance Pro',
+        defaultName: 'Attendance Pro Web App',
         category: 'automation',
         categoryLabel: 'Workforce & Attendance',
-        url: 'https://attandance-pro-api.helpdesk-shivtrix-co-in.workers.dev/',
+        url: 'https://attandanceproshivtrix.helpdesk-shivtrix-co-in.workers.dev/',
         description: 'Cloud biometric and staff attendance management web application with real-time shift logs, API sync, and automated reporting.',
-        initials: 'AP',
-        requiresAdminAuth: false
+        initials: 'AP'
       },
       {
         id: 'whatstrix-pro',
@@ -675,38 +668,34 @@
         categoryLabel: 'Messaging & CRM',
         url: 'https://whatstrixpro.helpdesk-shivtrix-co-in.workers.dev/',
         description: 'Automated WhatsApp business communication, customer notification workflows, and campaign engagement web platform.',
-        initials: 'WT',
-        requiresAdminAuth: false
+        initials: 'WT'
       },
       {
         id: 'joinkit',
-        defaultName: 'JoinKit',
+        defaultName: 'JoinKit Onboarding',
         category: 'automation',
         categoryLabel: 'Onboarding & HR',
         url: 'https://joinkit.helpdesk-shivtrix-co-in.workers.dev/',
         description: 'Streamlined digital onboarding, employee documentation, and workspace provisioning web portal for organizations.',
-        initials: 'JK',
-        requiresAdminAuth: false
+        initials: 'JK'
       },
       {
         id: 'pdftrix',
-        defaultName: 'PDFTrix Production Service',
+        defaultName: 'Pdf Trix',
         category: 'utility',
-        categoryLabel: 'Document Edge Worker',
-        url: 'https://dash.cloudflare.com/897a52eb8a94cf0f998cf3647ebb1150/workers/services/view/pdftrix/production',
-        description: 'Serverless PDF generation, document rendering, and automated file conversion microservice deployed on Cloudflare Workers.',
-        initials: 'PDF',
-        requiresAdminAuth: true
+        categoryLabel: 'Document & PDF Suite',
+        url: 'https://pdftrix.helpdesk-shivtrix-co-in.workers.dev/',
+        description: 'Cloud PDF generation, document processing, merging, and automated file conversion web utility built on edge infrastructure.',
+        initials: 'PDF'
       },
       {
         id: 'invoicepro',
-        defaultName: 'InvoicePro',
+        defaultName: 'InvoicePro Billing',
         category: 'business',
         categoryLabel: 'Billing & GST Invoicing',
         url: 'https://invoicepro.helpdesk-shivtrix-co-in.workers.dev/',
         description: 'Enterprise billing, GST-compliant invoice generation, client ledger tracking, and digital receipt management web app.',
-        initials: 'IP',
-        requiresAdminAuth: false
+        initials: 'IP'
       }
     ];
 
@@ -720,9 +709,6 @@
     function getFaviconCandidates(appUrl) {
       try {
         const parsed = new URL(appUrl);
-        if (parsed.hostname === 'dash.cloudflare.com') {
-          return ['icon-192.png', 'logo.png'];
-        }
         return [
           `${parsed.origin}/favicon.ico`,
           `${parsed.origin}/favicon.png`,
@@ -735,8 +721,6 @@
     }
 
     async function fetchLiveAppMetadata(app) {
-      // Attempt direct fetch if CORS allows, otherwise gracefully retain curated metadata
-      if (app.requiresAdminAuth) return;
       try {
         const controller = new AbortController();
         const timeoutId = setTimeout(() => controller.abort(), 3500);
@@ -783,8 +767,6 @@
         .map(app => {
           const candidates = getFaviconCandidates(app.url);
           const primaryLogo = candidates[0];
-          const btnText = app.requiresAdminAuth ? 'View Worker Console ↗' : 'Launch Web App ↗';
-          const btnClass = app.requiresAdminAuth ? 'stx-launch-btn restricted' : 'stx-launch-btn';
 
           return `
             <article class="stx-app-card" data-category="${app.category}">
@@ -811,8 +793,8 @@
                 <div class="stx-app-url-preview" title="${app.url}">${app.url}</div>
               </div>
               <div class="stx-app-actions">
-                <a href="${app.url}" target="_blank" rel="noopener noreferrer" class="${btnClass}">
-                  ${btnText}
+                <a href="${app.url}" target="_blank" rel="noopener noreferrer" class="stx-launch-btn">
+                  Launch Web App ↗
                 </a>
                 <span class="stx-rights-note">All Rights Reserved</span>
               </div>
